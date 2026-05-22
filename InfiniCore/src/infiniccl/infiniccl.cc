@@ -15,6 +15,14 @@ __C infiniStatus_t infinicclGetUniqueId(
         return infiniccl::NAMESPACE_::getUniqueId(id)
     switch (device_type) {
         GET_UNIQUE_ID(INFINI_DEVICE_NVIDIA, cuda);
+        GET_UNIQUE_ID(INFINI_DEVICE_ILUVATAR, cuda);
+        GET_UNIQUE_ID(INFINI_DEVICE_QY, cuda);
+        GET_UNIQUE_ID(INFINI_DEVICE_HYGON, cuda);
+        GET_UNIQUE_ID(INFINI_DEVICE_ASCEND, ascend); // 补充昇腾
+        GET_UNIQUE_ID(INFINI_DEVICE_CAMBRICON, cambricon);
+        GET_UNIQUE_ID(INFINI_DEVICE_METAX, metax);
+        GET_UNIQUE_ID(INFINI_DEVICE_MOORE, moore);
+        GET_UNIQUE_ID(INFINI_DEVICE_KUNLUN, kunlun);
     default:
         return INFINI_STATUS_DEVICE_TYPE_NOT_SUPPORTED;
     }
@@ -26,6 +34,14 @@ __C infiniStatus_t infinicclCommInitRank(infiniDevice_t device_type, infinicclCo
         return infiniccl::NAMESPACE_::commInitRank(comm, nranks, uniqueId, rank);
     switch (device_type) {
         COMM_INIT_RANK(INFINI_DEVICE_NVIDIA, cuda);
+        COMM_INIT_RANK(INFINI_DEVICE_ILUVATAR, cuda);
+        COMM_INIT_RANK(INFINI_DEVICE_QY, cuda);
+        COMM_INIT_RANK(INFINI_DEVICE_HYGON, cuda);
+        COMM_INIT_RANK(INFINI_DEVICE_ASCEND, ascend); // 补充昇腾
+        COMM_INIT_RANK(INFINI_DEVICE_CAMBRICON, cambricon);
+        COMM_INIT_RANK(INFINI_DEVICE_METAX, metax);
+        COMM_INIT_RANK(INFINI_DEVICE_MOORE, moore);
+        COMM_INIT_RANK(INFINI_DEVICE_KUNLUN, kunlun);
     default:
         return INFINI_STATUS_DEVICE_TYPE_NOT_SUPPORTED;
     }
@@ -282,7 +298,7 @@ __C infiniStatus_t infinicclBroadcast(
 __C infiniStatus_t infinicclGroupStart() {
     // 注：GroupStart无comm参数，默认优先支持CUDA（可扩展为"获取当前设备类型"逻辑）
     // 若需多设备支持，需补充 get_current_device_type() 函数
-    return infiniccl::cuda::groupStart();
+    // return infiniccl::cuda::groupStart();
 
     // 完整多设备版本（需实现 get_current_device_type）：
     /*
@@ -299,12 +315,17 @@ __C infiniStatus_t infinicclGroupStart() {
     }
 #undef GROUP_START
     */
+   #if defined(ENABLE_NVIDIA_API) || defined(ENABLE_ILUVATAR_API) || defined(ENABLE_QY_API) || defined(ENABLE_HYGON_API)
+    return infiniccl::cuda::groupStart();
+#else
+    return INFINI_STATUS_SUCCESS; // 纯国产机器编译时，直接 bypass
+#endif
 }
 
 __C infiniStatus_t infinicclGroupEnd() {
     // 注：GroupEnd无comm参数，默认优先支持CUDA（可扩展为"获取当前设备类型"逻辑）
     // 若需多设备支持，需补充 get_current_device_type() 函数
-    return infiniccl::cuda::groupEnd();
+    // return infiniccl::cuda::groupEnd();
 
     // 完整多设备版本（需实现 get_current_device_type）：
     /*
@@ -321,6 +342,11 @@ __C infiniStatus_t infinicclGroupEnd() {
     }
 #undef GROUP_END
     */
+   #if defined(ENABLE_NVIDIA_API) || defined(ENABLE_ILUVATAR_API) || defined(ENABLE_QY_API) || defined(ENABLE_HYGON_API)
+    return infiniccl::cuda::groupEnd();
+#else
+    return INFINI_STATUS_SUCCESS;
+#endif
 }   
 
 __C infiniStatus_t infinicclReduceScatter(

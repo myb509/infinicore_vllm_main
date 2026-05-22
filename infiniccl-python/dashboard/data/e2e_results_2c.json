@@ -1,0 +1,35 @@
+{
+  "kind": "e2e",
+  "timestamp": 1776613262,
+  "model": "/root/autodl-tmp/Meta-Llama-3.1-8B-Instruct",
+  "max_model_len": 1024,
+  "max_tokens": 128,
+  "cases": [
+    {
+      "tp_size": 1,
+      "ok": false,
+      "duration_s": 0.0,
+      "tokens_per_s": null,
+      "req_per_s": null,
+      "command": "",
+      "note": "skipped: known vllm_ascend tp=1 issue (tensor does not have a device)",
+      "raw_log": ""
+    },
+    {
+      "tp_size": 2,
+      "ok": true,
+      "duration_s": 95.107,
+      "tokens_per_s": 58.4,
+      "req_per_s": null,
+      "command": "/root/miniconda3/envs/vllm/bin/python example/test_vllm.py --model /root/autodl-tmp/Meta-Llama-3.1-8B-Instruct --tp-size 2 --max-model-len 1024 --max-tokens 128 --dist-backend mp",
+      "note": "passed",
+      "raw_log": "afetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:03,  1.20s/it]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:07<00:07,  3.98s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:14<00:05,  5.46s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:22<00:00,  6.36s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:22<00:00,  5.52s/it]\n\nINFO 04-19 23:40:32 [default_loader.py:272] Loading weights took 22.30 seconds\n\u001b[1;36m(VllmWorkerProcess pid=84868)\u001b[0;0m INFO 04-19 23:40:33 [default_loader.py:272] Loading weights took 23.19 seconds\nINFO 04-19 23:40:34 [model_runner.py:1000] Loading model weights took 7.5124 GB\n\u001b[1;36m(VllmWorkerProcess pid=84868)\u001b[0;0m INFO 04-19 23:40:34 [model_runner.py:1000] Loading model weights took 7.5124 GB\n\n*********************************************************\n*                                                       *\n*   vLLM is now powered by INFINICCL Communication!     *\n*                                                       *\n*********************************************************\n\n\u001b[1;36m(VllmWorkerProcess pid=84868)\u001b[0;0m DEBUG: Rank 1 最终同步的 ID 头部: 3137322e31372e30\nDEBUG: Rank 0 最终同步的 ID 头部: 3137322e31372e30\n🚀 [InfiniCCL] 接管成功 (Rank 0)\n\u001b[1;36m(VllmWorkerProcess pid=84868)\u001b[0;0m 🚀 [InfiniCCL] 接管成功 (Rank 1)\n/root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/distributed/distributed_c10d.py:124: UserWarning: HCCL doesn't support gather at the moment. Implemented with allgather instead.\n  warnings.warn(\"HCCL doesn't support gather at the moment. Implemented with allgather instead.\")\nINFO 04-19 23:40:40 [executor_base.py:113] # npu blocks: 5698, # CPU blocks: 512\nINFO 04-19 23:40:40 [executor_base.py:118] Maximum concurrency for 1024 tokens per request: 712.25x\nINFO 04-19 23:40:42 [llm_engine.py:428] init engine (profile, create kv cache, warmup model) took 8.75 seconds\n\nAdding requests:   0%|          | 0/4 [00:00<?, ?it/s]\nAdding requests: 100%|██████████| 4/4 [00:00<00:00, 365.04it/s]\n\nProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts:  25%|██▌       | 1/4 [00:08<00:26,  8.77s/it, est. speed input: 0.68 toks/s, output: 14.60 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:08<00:00,  2.19s/it, est. speed input: 2.97 toks/s, output: 58.40 toks/s]\n\nGenerated Outputs:\n------------------------------------------------------------\nPrompt:    'Hello, my name is'\nOutput:    ' Zhanna, I am 28 years old. I am a professional photographer and artist. I was born and raised in the city of Kiev, Ukraine. I love traveling and exploring new places, meeting new people, learning about their culture and traditions. I am a romantic at heart, I love the beauty of nature, the simplicity of a sunny day, the warmth of a summer evening. I am a dreamer, always looking for the magic in everyday life. My passion is photography, I love capturing the beauty of the world around me, telling stories through my images.\\nI am a full-time photographer and artist, I specialize in portrait'\n------------------------------------------------------------\nPrompt:    'The president of the United States is'\nOutput:    ' the head of state and head of government of the United States, and is the commander-in-chief of the armed forces. The president is indirectly elected by the people through the Electoral College. The president serves a four-year term, which is renewable once. The president is assisted by the vice president, who assumes the presidency if the president is unable to perform their duties. The president is also assisted by a cabinet of advisors, which includes the secretary of state, the secretary of defense, and the attorney general.\\nThe president has a number of constitutional powers and responsibilities, including the power to:\\nAppoint federal judges, including Supreme Court justices\\nNeg'\n------------------------------------------------------------\nPrompt:    'The capital of France is'\nOutput:    \" Paris. It is famous for its art, fashion, cuisine, and romantic atmosphere. Paris is a popular tourist destination and a major center for business, finance, and culture.\\nParis is home to many famous landmarks, including the Eiffel Tower, the Louvre Museum, Notre Dame Cathedral, and the Arc de Triomphe. The city is also known for its beautiful gardens and parks, such as the Luxembourg Gardens and the Tuileries Garden.\\nParis is a city of fashion and art, and is home to many museums and galleries, including the Musée d'Orsay, the Musée Rodin, and the Musée\"\n------------------------------------------------------------\nPrompt:    'The future of AI is'\nOutput:    ' not just about technology, but also about people and their values. How will we shape the development of AI to align with our humanity, creativity and empathy?\\nThis event, part of the AI and Law Conference series, will explore the human-centric aspects of AI development, including questions about accountability, bias, transparency, and human values.\\nExpert speakers will share insights on these topics and spark conversations on how to build AI systems that align with human values and promote social good.\\nThe event is free and open to everyone, but registration is required.\\nThis event is organized by the Singaporean chapter of the AI and Law Society, a global network of lawyers'\n------------------------------------------------------------\nINFO 04-19 23:40:51 [multiproc_worker_utils.py:138] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=84868)\u001b[0;0m INFO 04-19 23:40:51 [multiproc_worker_utils.py:260] Worker exiting\n/root/miniconda3/envs/vllm/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 1,
+    "failed": 1,
+    "best_tokens_per_s": 58.4
+  }
+}

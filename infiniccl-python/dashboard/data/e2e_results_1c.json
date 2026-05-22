@@ -1,0 +1,25 @@
+{
+  "kind": "e2e",
+  "timestamp": 1776612773,
+  "model": "/root/autodl-tmp/Meta-Llama-3.1-8B-Instruct",
+  "max_model_len": 1024,
+  "max_tokens": 128,
+  "cases": [
+    {
+      "tp_size": 1,
+      "ok": false,
+      "duration_s": 0.0,
+      "tokens_per_s": null,
+      "req_per_s": null,
+      "command": "",
+      "note": "skipped: known vllm_ascend tp=1 issue (tensor does not have a device)",
+      "raw_log": ""
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 1,
+    "best_tokens_per_s": null
+  }
+}

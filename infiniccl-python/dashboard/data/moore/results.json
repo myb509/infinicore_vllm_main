@@ -1,0 +1,407 @@
+{
+  "meta": {
+    "project": "面向国产芯片的vLLM统一通信库设计与实现",
+    "author": "本科毕设中期答辩",
+    "generated_at": 1779263197,
+    "backend": "moore",
+    "chip": "S5000",
+    "platform_label": "摩尔线程 MUSA",
+    "hardware_note": "后端=摩尔线程 MUSA (S5000); 当前测试卡数=4"
+  },
+  "kernel": {
+    "kind": "kernel",
+    "backend": "moore",
+    "timestamp": 1779263196,
+    "cards": 4,
+    "cases": [
+      {
+        "name": "all_reduce_sum_fp32",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 22.92,
+        "command": "python3 -m pytest -v -s test/test_ccl.py -k test_all_reduce_comprehensive and SUM and dtype0",
+        "note": "passed",
+        "raw_log": "INFO 05-20 15:45:34 [__init__.py:44] Available plugins for group vllm.platform_plugins:\nINFO 05-20 15:45:34 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\nINFO 05-20 15:45:34 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 05-20 15:45:34 [__init__.py:212] Platform plugin musa is activated\n🔥 [InfiniCCL] 拦截器已挂载\n============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-7.2.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nhypothesis profile 'default'\nrootdir: /mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python\nplugins: hypothesis-6.150.2, anyio-4.12.0\ncollecting ... collected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_all_reduce_comprehensive[CCLOP.SUM-<lambda>-dtype0] \u001b[36m(pid=581433)\u001b[0m INFO 05-20 15:45:46 [__init__.py:44] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=581433)\u001b[0m INFO 05-20 15:45:46 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\n\u001b[36m(pid=581433)\u001b[0m INFO 05-20 15:45:46 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=581433)\u001b[0m INFO 05-20 15:45:46 [__init__.py:212] Platform plugin musa is activated\n\u001b[36m(pid=581433)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(Worker pid=581433)\u001b[0m Worker 0/4 [moore] 初始化成功\n[PASS] AllReduce | Op: SUM | Dtype: torch.float32\nPASSED\u001b[36m(pid=581434)\u001b[0m INFO 05-20 15:45:46 [__init__.py:44] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=581434)\u001b[0m INFO 05-20 15:45:46 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=581434)\u001b[0m INFO 05-20 15:45:46 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=581434)\u001b[0m INFO 05-20 15:45:47 [__init__.py:212] Platform plugin musa is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=581434)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=581434)\u001b[0m Worker 1/4 [moore] 初始化成功\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n====================== 1 passed, 20 deselected in 16.57s =======================\n\n2026-05-20 15:45:38,563\tWARNING utils.py:461 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-05-20 15:45:39,736\tINFO worker.py:2003 -- Started a local Ray instance. View the dashboard at \u001b[1m\u001b[32m127.0.0.1:8265 \u001b[39m\u001b[22m\n"
+      },
+      {
+        "name": "p2p_fp16",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 22.278,
+        "command": "python3 -m pytest -v -s test/test_ccl.py -k test_p2p_comprehensive and dtype1",
+        "note": "passed",
+        "raw_log": "INFO 05-20 15:45:57 [__init__.py:44] Available plugins for group vllm.platform_plugins:\nINFO 05-20 15:45:57 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\nINFO 05-20 15:45:57 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 05-20 15:45:57 [__init__.py:212] Platform plugin musa is activated\n🔥 [InfiniCCL] 拦截器已挂载\n============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-7.2.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nhypothesis profile 'default'\nrootdir: /mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python\nplugins: hypothesis-6.150.2, anyio-4.12.0\ncollecting ... collected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_p2p_comprehensive[dtype1] \u001b[36m(pid=586034)\u001b[0m INFO 05-20 15:46:08 [__init__.py:44] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=586034)\u001b[0m INFO 05-20 15:46:08 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\n\u001b[36m(pid=586034)\u001b[0m INFO 05-20 15:46:08 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=586033)\u001b[0m INFO 05-20 15:46:08 [__init__.py:212] Platform plugin musa is activated\n\u001b[36m(pid=586033)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(Worker pid=586034)\u001b[0m Worker 1/4 [moore] 初始化成功\n[PASS] P2P Send/Recv | Dtype: torch.float16\nPASSED\u001b[36m(pid=586032)\u001b[0m INFO 05-20 15:46:08 [__init__.py:44] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=586032)\u001b[0m INFO 05-20 15:46:08 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=586032)\u001b[0m INFO 05-20 15:46:08 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=586032)\u001b[0m INFO 05-20 15:46:08 [__init__.py:212] Platform plugin musa is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=586032)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=586033)\u001b[0m Worker 0/4 [moore] 初始化成功\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n====================== 1 passed, 20 deselected in 16.38s =======================\n\n2026-05-20 15:46:01,032\tWARNING utils.py:461 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-05-20 15:46:02,186\tINFO worker.py:2003 -- Started a local Ray instance. View the dashboard at \u001b[1m\u001b[32m127.0.0.1:8265 \u001b[39m\u001b[22m\n"
+      },
+      {
+        "name": "all_gatherv_fp16",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 22.093,
+        "command": "python3 -m pytest -v -s test/test_ccl.py -k test_all_gatherv_comprehensive and dtype1",
+        "note": "passed",
+        "raw_log": "INFO 05-20 15:46:19 [__init__.py:44] Available plugins for group vllm.platform_plugins:\nINFO 05-20 15:46:19 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\nINFO 05-20 15:46:19 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 05-20 15:46:19 [__init__.py:212] Platform plugin musa is activated\n🔥 [InfiniCCL] 拦截器已挂载\n============================= test session starts ==============================\nplatform linux -- Python 3.10.12, pytest-7.2.2, pluggy-1.6.0 -- /usr/bin/python3\ncachedir: .pytest_cache\nhypothesis profile 'default'\nrootdir: /mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python\nplugins: hypothesis-6.150.2, anyio-4.12.0\ncollecting ... collected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_all_gatherv_comprehensive[dtype1] \u001b[36m(pid=590764)\u001b[0m INFO 05-20 15:46:30 [__init__.py:44] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=590764)\u001b[0m INFO 05-20 15:46:30 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\n\u001b[36m(pid=590764)\u001b[0m INFO 05-20 15:46:30 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=590764)\u001b[0m INFO 05-20 15:46:30 [__init__.py:212] Platform plugin musa is activated\n\u001b[36m(pid=590766)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(Worker pid=590766)\u001b[0m Worker 3/4 [moore] 初始化成功\n[PASS] AllGatherV | Dtype: torch.float16\nPASSED\u001b[36m(pid=590766)\u001b[0m INFO 05-20 15:46:30 [__init__.py:44] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=590766)\u001b[0m INFO 05-20 15:46:30 [__init__.py:46] - musa -> vllm_musa:musa_platform_plugin\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=590766)\u001b[0m INFO 05-20 15:46:30 [__init__.py:49] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=590765)\u001b[0m INFO 05-20 15:46:30 [__init__.py:212] Platform plugin musa is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=590765)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=590765)\u001b[0m Worker 2/4 [moore] 初始化成功\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n====================== 1 passed, 20 deselected in 16.19s =======================\n\n2026-05-20 15:46:23,302\tWARNING utils.py:461 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-05-20 15:46:24,464\tINFO worker.py:2003 -- Started a local Ray instance. View the dashboard at \u001b[1m\u001b[32m127.0.0.1:8265 \u001b[39m\u001b[22m\n"
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "e2e": {
+    "kind": "e2e",
+    "backend": "moore",
+    "timestamp": 1778927667,
+    "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen3-0.6B",
+    "max_model_len": 1024,
+    "max_tokens": 128,
+    "cases": [
+      {
+        "tp_size": 1,
+        "ok": false,
+        "duration_s": 0.0,
+        "tokens_per_s": null,
+        "req_per_s": null,
+        "command": "",
+        "note": "skipped: known vllm_musa tp=1 issue ('NoneType' object has no attribute 'dtype' during engine init)",
+        "raw_log": ""
+      },
+      {
+        "tp_size": 2,
+        "ok": true,
+        "duration_s": 55.521,
+        "tokens_per_s": 70.89,
+        "req_per_s": null,
+        "command": "python3 example/test_vllm.py --model /root/.cache/modelscope/hub/models/Qwen/Qwen3-0.6B --tp-size 2 --max-model-len 1024 --max-tokens 128 --dist-backend mp",
+        "note": "passed",
+        "raw_log": "   *\n(Worker pid=329973) (Worker_TP0 pid=329973) *                                                       *\n(Worker pid=329973) (Worker_TP0 pid=329973) *********************************************************\n(Worker pid=329973) (Worker_TP0 pid=329973) \n(Worker pid=329973) (Worker_TP0 pid=329973) 2026-05-16 18:33:10 | communicator | 140052263244928 | INFO : vLLM is using infiniccl\n(Worker pid=329973) (Worker_TP0 pid=329973) DEBUG: Rank 0 最终同步的 ID 头部: 0200d2abac10b140\n(Worker pid=329974) (Worker_TP1 pid=329974) DEBUG: Rank 1 最终同步的 ID 头部: 0200d2abac10b140\n(Worker pid=329974) (Worker_TP1 pid=329974) (Worker pid=329973) 🚀 [InfiniCCL] 接管成功 (Rank 1)(Worker_TP0 pid=329973) \n🚀 [InfiniCCL] 接管成功 (Rank 0)\n(Worker pid=329973) (Worker_TP0 pid=329973) INFO 05-16 18:33:18 [gpu_worker.py:424] Available KV cache memory: 65.48 GiB\n(EngineCore_DP0 pid=329905) INFO 05-16 18:33:18 [kv_cache_utils.py:1314] GPU KV cache size: 1,225,344 tokens\n(EngineCore_DP0 pid=329905) INFO 05-16 18:33:18 [kv_cache_utils.py:1319] Maximum concurrency for 1,024 tokens per request: 1196.62x\n(EngineCore_DP0 pid=329905) INFO 05-16 18:33:19 [core.py:282] init engine (profile, create kv cache, warmup model) took 9.73 seconds\n(EngineCore_DP0 pid=329905) INFO 05-16 18:33:20 [vllm.py:747] Asynchronous scheduling is disabled.\n(EngineCore_DP0 pid=329905) WARNING 05-16 18:33:20 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none\n(EngineCore_DP0 pid=329905) WARNING 05-16 18:33:20 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n(EngineCore_DP0 pid=329905) INFO 05-16 18:33:20 [vllm.py:957] Cudagraph is disabled under eager mode\nINFO 05-16 18:33:20 [llm.py:388] Supported tasks: ['generate']\n\nRendering prompts:   0%|          | 0/4 [00:00<?, ?it/s]\nRendering prompts: 100%|██████████| 4/4 [00:00<00:00, 234.87it/s]\n\nProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts:  25%|██▌       | 1/4 [00:07<00:21,  7.17s/it, est. speed input: 0.70 toks/s, output: 17.85 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:07<00:00,  7.17s/it, est. speed input: 3.05 toks/s, output: 70.89 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:07<00:00,  1.81s/it, est. speed input: 3.05 toks/s, output: 70.89 toks/s]\n\nGenerated Outputs:\n------------------------------------------------------------\nPrompt:    'Hello, my name is'\nOutput:    \" Josh and I'm in the middle of a project to develop a hybrid mobile app. I'm looking for guidance on how to go about using modular frameworks. I want to use React and Vue. I need to decide on the framework to use. Can you help me choose the right framework and suggest some best practices for using them?\\n\\nAdditionally, I want to know what are the best practices for using a modular framework in the context of a web application? Also, what are the best practices for using a modular framework in the context of a mobile application? Also, what are the best practices for using a modular framework in the context of a hybrid\"\n------------------------------------------------------------\nPrompt:    'The president of the United States is'\nOutput:    ' the most important person in the world, but what about the presidents of other countries? They are the most important people in the world. What about the presidents of the other countries? What about the leaders of the other countries? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government'\n------------------------------------------------------------\nPrompt:    'The capital of France is'\nOutput:    \" Paris, and France is the world's most populated country.  Which country is the most populated in the world?  2023  National Park Area  United States\\n\\nWhich country is the most populated in the world?\\n\\nAnswer:\\nWe need to determine which country is the most populated in the world as of 2023, considering the given options: Paris (capital of France), United States, and National Park Area.\\n\\nParis is the capital of France, not the most populated country. France is the world's most populated country, which is true. The United States is a country with a large population, but it\"\n------------------------------------------------------------\nPrompt:    'The future of AI is'\nOutput:    ' coming soon. As we look ahead, what can we do to contribute to the development of this technology? This is a question that must be addressed.\\n\\nNow, this is a sample of a quote from a book, which has been published by the author and circulated to the public, containing an important message. The book is titled \"The Future of AI: The New Reality.\" \\n\\nBut I have just realized that the book is actually written by someone else. The book has been published by an organization named the World Academic Publishing Society (WAPS), and it contains a certain message. The author\\'s quote is not a direct quote but a paraph'\n------------------------------------------------------------\n(Worker pid=329973) (Worker_TP0 pid=329973) INFO 05-16 18:33:27 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker pid=329974) (Worker_TP1 pid=329974) INFO 05-16 18:33:27 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker pid=329973) (Worker_TP0 pid=329973) INFO 05-16 18:33:27 [multiproc_executor.py:802] WorkerProc shutting down.\n(Worker pid=329974) (Worker_TP1 pid=329974) INFO 05-16 18:33:27 [multiproc_executor.py:802] WorkerProc shutting down."
+      },
+      {
+        "tp_size": 4,
+        "ok": true,
+        "duration_s": 55.461,
+        "tokens_per_s": 69.82,
+        "req_per_s": null,
+        "command": "python3 example/test_vllm.py --model /root/.cache/modelscope/hub/models/Qwen/Qwen3-0.6B --tp-size 4 --max-model-len 1024 --max-tokens 128 --dist-backend mp",
+        "note": "passed",
+        "raw_log": "Rank 3 最终同步的 ID 头部: 0200d78fac10b140\n(Worker pid=331008) (Worker_TP2 pid=331008) 🚀 [InfiniCCL] 接管成功 (Rank 2)\n(Worker pid=331007) (Worker_TP1 pid=331007) 🚀 [InfiniCCL] 接管成功 (Rank 1)\n(Worker pid=331006) (Worker_TP0 pid=331006) 🚀 [InfiniCCL] 接管成功 (Rank 0)(Worker pid=331009) \n(Worker_TP3 pid=331009) 🚀 [InfiniCCL] 接管成功 (Rank 3)\n(Worker pid=331006) (Worker_TP0 pid=331006) INFO 05-16 18:34:14 [gpu_worker.py:424] Available KV cache memory: 65.31 GiB\n(EngineCore_DP0 pid=330936) INFO 05-16 18:34:14 [kv_cache_utils.py:1314] GPU KV cache size: 2,441,632 tokens\n(EngineCore_DP0 pid=330936) INFO 05-16 18:34:14 [kv_cache_utils.py:1319] Maximum concurrency for 1,024 tokens per request: 2384.41x\n(EngineCore_DP0 pid=330936) INFO 05-16 18:34:14 [core.py:282] init engine (profile, create kv cache, warmup model) took 10.26 seconds\n(EngineCore_DP0 pid=330936) INFO 05-16 18:34:15 [vllm.py:747] Asynchronous scheduling is disabled.\n(EngineCore_DP0 pid=330936) WARNING 05-16 18:34:15 [vllm.py:781] Enforce eager set, disabling torch.compile and CUDAGraphs. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none\n(EngineCore_DP0 pid=330936) WARNING 05-16 18:34:15 [vllm.py:792] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.\n(EngineCore_DP0 pid=330936) INFO 05-16 18:34:15 [vllm.py:957] Cudagraph is disabled under eager mode\nINFO 05-16 18:34:15 [llm.py:388] Supported tasks: ['generate']\n\nRendering prompts:   0%|          | 0/4 [00:00<?, ?it/s]\nRendering prompts: 100%|██████████| 4/4 [00:00<00:00, 242.24it/s]\n\nProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts:  25%|██▌       | 1/4 [00:07<00:21,  7.28s/it, est. speed input: 0.69 toks/s, output: 17.58 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:07<00:00,  7.28s/it, est. speed input: 3.00 toks/s, output: 69.82 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:07<00:00,  1.83s/it, est. speed input: 3.00 toks/s, output: 69.82 toks/s]\n\nGenerated Outputs:\n------------------------------------------------------------\nPrompt:    'Hello, my name is'\nOutput:    \" Josh and I'm in the middle of a project to develop a hybrid mobile app. I'm looking for guidance on how to go about using modular frameworks. I want to use React and Vue. I need to decide on the framework to use. Can you help me choose the right framework and suggest some best practices for using them?\\n\\nAdditionally, I want to know what are the best practices for using a modular framework in the context of a web application? Also, what are the best practices for using a modular framework in the context of a mobile application? Also, what are the best practices for using a modular framework in the context of a hybrid\"\n------------------------------------------------------------\nPrompt:    'The president of the United States is'\nOutput:    ' the most important person in the world, but what about the presidents of other countries? They are the most important people in the world. What about the presidents of the other countries? What about the leaders of the other countries? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government? What about the leaders of the countries that have a government? What about the leaders of the countries that have no government'\n------------------------------------------------------------\nPrompt:    'The capital of France is'\nOutput:    \" Paris, and France is the world's most populated country.  Which country is the most populated in the world?  2023  National Park Area (NPAA) has 9,641,044.  Paris is the capital of France, and the capital of the European Union.  France is the world's most populated country.  The capital of Paris is located in the middle of the 1900s in the city.  2023, the Parisian skyline is dominated by skyscrapers and modern buildings.  The capital of France is located in the middle\"\n------------------------------------------------------------\nPrompt:    'The future of AI is'\nOutput:    ' coming soon. As we look ahead, what can we do to contribute to the development of this technology? This is a question that must be addressed.\\n\\nNow, this is a sample of a quote from a book, which has been published by the author and circulated to the public, but it is not a real quote. Now, it is a question for you to consider, what can we do to contribute to the development of AI, according to your understanding?\\n\\nYour answer should be in Chinese, and the answer must be in the form of a question that can be answered with the information provided. The answer is a question.\\n\\nThe answer must'\n------------------------------------------------------------\n(Worker pid=331006) (Worker_TP0 pid=331006) (Worker pid=331007) INFO 05-16 18:34:23 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker_TP1 pid=331007) INFO 05-16 18:34:23 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker pid=331008) (Worker_TP2 pid=331008) (Worker pid=331009) INFO 05-16 18:34:23 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker_TP3 pid=331009) INFO 05-16 18:34:23 [multiproc_executor.py:749] Parent process exited, terminating worker\n(Worker pid=331007) (Worker_TP1 pid=331007) INFO 05-16 18:34:23 [multiproc_executor.py:802] WorkerProc shutting down.\n(Worker pid=331006) (Worker_TP0 pid=331006) INFO 05-16 18:34:23 [multiproc_executor.py:802] WorkerProc shutting down.\n(Worker pid=331009) (Worker pid=331008) (Worker_TP3 pid=331009) (Worker_TP2 pid=331008) INFO 05-16 18:34:23 [multiproc_executor.py:802] WorkerProc shutting down.\nINFO 05-16 18:34:23 [multiproc_executor.py:802] WorkerProc shutting down."
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 1,
+      "best_tokens_per_s": 70.89,
+      "best_tokens_tp_size": 2
+    }
+  },
+  "phase2": {
+    "kind": "phase2_pp_ep",
+    "backend": "moore",
+    "timestamp": 1778927107,
+    "cards": 4,
+    "dtype": "float16",
+    "cases": [
+      {
+        "name": "pp_pipeline_sim_ring_p2p",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 16.818,
+        "note": "steps=50, microbatch=65536, dtype=float16",
+        "metrics": null,
+        "raw_log": ""
+      },
+      {
+        "name": "ep_routing_sim_allgatherv_plus_allreduce",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 0.02,
+        "note": "iters=30, sizes=[1024, 2048, 512, 4096], dtype=float16",
+        "metrics": null,
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "phase3": {
+    "kind": "phase3_fsdp",
+    "backend": "moore",
+    "timestamp": 1778927153,
+    "cards": 4,
+    "dtype": "float16",
+    "cases": [
+      {
+        "name": "fsdp_like_smoke_allgather_allreduce_slice",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 15.349,
+        "note": "hidden=131072, iters=20, dtype=float16",
+        "metrics": null,
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "phase4": {
+    "kind": "phase4_moe",
+    "backend": "moore",
+    "timestamp": 1778927212,
+    "cards": 4,
+    "cases": [
+      {
+        "name": "moe_like_allgatherv_plus_allreduce_slice_stress",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 15.448,
+        "note": "iters=50, max_size=4096",
+        "metrics": {
+          "nan_total": 0.0
+        },
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "nan_total": 0.0
+    }
+  },
+  "multi_card": {
+    "kind": "multi_card",
+    "backend": "moore",
+    "timestamp": 1778928488,
+    "cards_list": [
+      1,
+      2,
+      4
+    ],
+    "rows": [
+      {
+        "cards": 1,
+        "kernel_passed": 2,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": null,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 148.39,
+        "artifacts": {
+          "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_1c.json",
+          "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_1c.json",
+          "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_1c.json",
+          "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_1c.json",
+          "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_1c.json"
+        },
+        "e2e_tokens_note": "SKIP"
+      },
+      {
+        "cards": 2,
+        "kernel_passed": 3,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": 63.33,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 207.408,
+        "artifacts": {
+          "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_2c.json",
+          "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_2c.json",
+          "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_2c.json",
+          "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_2c.json",
+          "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_2c.json"
+        },
+        "e2e_tokens_note": null
+      },
+      {
+        "cards": 4,
+        "kernel_passed": 3,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": 71.5,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 264.023,
+        "artifacts": {
+          "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_4c.json",
+          "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_4c.json",
+          "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_4c.json",
+          "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_4c.json",
+          "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_4c.json"
+        },
+        "e2e_tokens_note": null
+      }
+    ],
+    "workload": {
+      "command_count": 16,
+      "suite_count": 3,
+      "total_elapsed_s": 619.871,
+      "notes": "每张卡数配置执行 kernel + e2e + phase2/3/4 共5组测试"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "kernel_pass_rate",
+      "name": "Kernel 用例通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "目标是基础通信用例全通过",
+      "source": "工程验收标准（基础通信用例应全部通过）"
+    },
+    {
+      "id": "e2e_best_tokens",
+      "name": "E2E 最佳 tokens/s（TP=4）",
+      "target": 30.0,
+      "actual": 69.82,
+      "unit": "tokens/s",
+      "fmt": "float2",
+      "operator": ">=",
+      "explanation": "优先统计 TP=4 实测吞吐；若缺失则回退到本轮最佳吞吐",
+      "source": "摩尔 S5000 阶段性目标（Qwen3-0.6B，TP=2/4）"
+    },
+    {
+      "id": "phase2_pass_rate",
+      "name": "阶段2（PP/EP）通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "PP/EP 两类流程均应通过",
+      "source": "阶段验收标准（PP/EP 用例应全部通过）"
+    },
+    {
+      "id": "phase3_pass_rate",
+      "name": "阶段3（FSDP smoke）通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "FSDP 路径 smoke 用例应通过",
+      "source": "阶段验收标准（FSDP smoke 用例应通过）"
+    },
+    {
+      "id": "phase4_nan_total",
+      "name": "阶段4 NaN/Inf 异常计数",
+      "target": 0.0,
+      "actual": 0.0,
+      "unit": "count",
+      "fmt": "int",
+      "operator": "==",
+      "explanation": "压测稳定性目标：异常计数为 0",
+      "source": "稳定性标准（压测过程不应出现 NaN/Inf）"
+    },
+    {
+      "id": "phase4_duration",
+      "name": "阶段4 压测总耗时",
+      "target": 60.0,
+      "actual": 15.448,
+      "unit": "s",
+      "fmt": "float3",
+      "operator": "<=",
+      "explanation": "控制在答辩现场可复现实验时长内",
+      "source": "答辩演示约束（单次压测建议 1 分钟内）"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase1",
+      "title": "阶段1：TP 通信正确性 + vLLM TP e2e",
+      "goals": [
+        "验证 InfiniCCL 在摩尔线程 MUSA上的 all_reduce / p2p / all_gatherv 正确性与稳定性",
+        "验证 vLLM Tensor Parallel (TP=2/4/8) 在 InfiniCCL 通信接管下可端到端推理"
+      ],
+      "checks": [
+        "Kernel：pytest 用例全部 PASS（fp32 allreduce / fp16 p2p / fp16 all_gatherv）",
+        "E2E：tp=2/4 生成成功，记录 tokens/s"
+      ],
+      "artifacts": [
+        "dashboard/data/moore/kernel_results.json",
+        "dashboard/data/moore/e2e_results.json",
+        "dashboard/data/moore/results.json"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "phase2",
+      "title": "阶段2：PP（Pipeline Parallel）与 EP（Expert Parallel）流程验证",
+      "goals": [
+        "补齐并行维度：从 TP 扩展到 PP/EP 组合场景",
+        "验证通信拓扑切换与调度不会引入死锁/错数据"
+      ],
+      "checks": [
+        "PP：流水模拟不 hang",
+        "EP：all_gatherv + all_reduce 路由模拟正确"
+      ],
+      "metrics": [
+        "阶段间通信耗时（可选）",
+        "EP 路由通信耗时（可选）"
+      ],
+      "artifacts": [
+        "dashboard/data/moore/phase2_pp_ep_results.json"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "phase3",
+      "title": "阶段3：FSDP 训练路径验证（参数分片）",
+      "goals": [
+        "验证参数分片/聚合训练路径可跑通（至少 smoke test）",
+        "确认关键 collective 在训练环节稳定"
+      ],
+      "checks": [
+        "最小训练 step 跑通（不崩溃、数值有限）"
+      ],
+      "artifacts": [
+        "dashboard/data/moore/phase3_fsdp_results.json"
+      ],
+      "status": "done"
+    },
+    {
+      "id": "phase4",
+      "title": "阶段4：MoE 模型通信稳定性压测",
+      "goals": [
+        "在更复杂通信模式下进行稳定性验证",
+        "覆盖变长 all_gatherv 与高并发 all_reduce"
+      ],
+      "checks": [
+        "长时间运行不 hang、无 NaN/Inf"
+      ],
+      "artifacts": [
+        "dashboard/data/moore/phase4_moe_results.json"
+      ],
+      "status": "done"
+    }
+  ],
+  "roadmap": [
+    "阶段1: TP通信正确性验证 (all_reduce/all_gatherv/p2p)",
+    "阶段2: PP 与 EP 流程验证",
+    "阶段3: FSDP 训练路径验证",
+    "阶段4: MOE 模型通信稳定性压测"
+  ]
+}

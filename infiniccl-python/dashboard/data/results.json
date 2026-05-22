@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "project": "面向国产芯片的vLLM统一通信库设计与实现",
+    "author": "本科毕设中期答辩",
+    "generated_at": 1776783155,
+    "hardware_note": "当前机器: 4卡; 已预留 1/2/4/8 卡脚本参数"
+  },
+  "kernel": {
+    "kind": "kernel",
+    "timestamp": 1776782715,
+    "cards": 2,
+    "cases": [
+      {
+        "name": "all_reduce_sum_fp32",
+        "cards": 2,
+        "ok": true,
+        "duration_s": 69.281,
+        "command": "/root/miniconda3/envs/vllm/bin/python -m pytest -v -s test/test_ccl.py -k test_all_reduce_comprehensive and SUM and dtype0",
+        "note": "passed",
+        "raw_log": "t__.py:39] Available plugins for group vllm.platform_plugins:\nINFO 04-21 22:41:57 [__init__.py:41] - ascend -> vllm_ascend:register\nINFO 04-21 22:41:57 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 04-21 22:41:57 [__init__.py:235] Platform plugin ascend is activated\nWARNING 04-21 22:42:01 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n🔥 [InfiniCCL] 拦截器已挂载\ncollected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_all_reduce_comprehensive[CCLOP.SUM-<lambda>-dtype0] \u001b[36m(pid=213068)\u001b[0m WARNING 04-21 22:42:28 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\n\u001b[36m(pid=213067)\u001b[0m INFO 04-21 22:42:29 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\n\u001b[36m(pid=213067)\u001b[0m WARNING 04-21 22:42:29 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\n\u001b[36m(pid=213067)\u001b[0m INFO 04-21 22:42:30 [__init__.py:39] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=213067)\u001b[0m INFO 04-21 22:42:30 [__init__.py:41] - ascend -> vllm_ascend:register\n\u001b[36m(pid=213067)\u001b[0m INFO 04-21 22:42:30 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=213067)\u001b[0m INFO 04-21 22:42:30 [__init__.py:235] Platform plugin ascend is activated\n\u001b[36m(pid=213067)\u001b[0m WARNING 04-21 22:42:34 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n\u001b[36m(pid=213069)\u001b[0m WARNING 04-21 22:42:28 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=213069)\u001b[0m INFO 04-21 22:42:29 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213069)\u001b[0m WARNING 04-21 22:42:29 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213067)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(pid=213069)\u001b[0m INFO 04-21 22:42:30 [__init__.py:39] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213069)\u001b[0m INFO 04-21 22:42:30 [__init__.py:41] - ascend -> vllm_ascend:register\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213069)\u001b[0m INFO 04-21 22:42:30 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213069)\u001b[0m INFO 04-21 22:42:30 [__init__.py:235] Platform plugin ascend is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=213067)\u001b[0m Worker 0/4 初始化成功！\n\u001b[36m(pid=213068)\u001b[0m WARNING 04-21 22:42:34 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=213068)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=213067)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\n[PASS] AllReduce | Op: SUM | Dtype: torch.float32\nPASSED\u001b[36m(Worker pid=213069)\u001b[0m Worker 3/4 初始化成功！\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=213069)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n=============================== warnings summary ===============================\n../../../miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8\n  /root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============ 1 passed, 20 deselected, 1 warning in 61.21s (0:01:01) ============\n\n2026-04-21 22:42:07,571\tWARNING utils.py:458 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-04-21 22:42:10,146\tINFO worker.py:2013 -- Started a local Ray instance.\n"
+      },
+      {
+        "name": "p2p_fp16",
+        "cards": 2,
+        "ok": true,
+        "duration_s": 70.033,
+        "command": "/root/miniconda3/envs/vllm/bin/python -m pytest -v -s test/test_ccl.py -k test_p2p_comprehensive and dtype1",
+        "note": "passed",
+        "raw_log": "tion.\nINFO 04-21 22:43:06 [__init__.py:39] Available plugins for group vllm.platform_plugins:\nINFO 04-21 22:43:06 [__init__.py:41] - ascend -> vllm_ascend:register\nINFO 04-21 22:43:06 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 04-21 22:43:06 [__init__.py:235] Platform plugin ascend is activated\nWARNING 04-21 22:43:10 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n🔥 [InfiniCCL] 拦截器已挂载\ncollected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_p2p_comprehensive[dtype1] \u001b[36m(pid=224224)\u001b[0m WARNING 04-21 22:43:37 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\n\u001b[36m(pid=224224)\u001b[0m INFO 04-21 22:43:38 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\n\u001b[36m(pid=224224)\u001b[0m WARNING 04-21 22:43:38 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\n\u001b[36m(pid=224224)\u001b[0m INFO 04-21 22:43:39 [__init__.py:39] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=224224)\u001b[0m INFO 04-21 22:43:39 [__init__.py:41] - ascend -> vllm_ascend:register\n\u001b[36m(pid=224224)\u001b[0m INFO 04-21 22:43:39 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=224224)\u001b[0m INFO 04-21 22:43:39 [__init__.py:235] Platform plugin ascend is activated\n\u001b[36m(pid=224224)\u001b[0m WARNING 04-21 22:43:43 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n\u001b[36m(pid=224227)\u001b[0m WARNING 04-21 22:43:37 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=224226)\u001b[0m INFO 04-21 22:43:38 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224226)\u001b[0m WARNING 04-21 22:43:38 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224224)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(pid=224227)\u001b[0m INFO 04-21 22:43:40 [__init__.py:39] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224227)\u001b[0m INFO 04-21 22:43:40 [__init__.py:41] - ascend -> vllm_ascend:register\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224227)\u001b[0m INFO 04-21 22:43:40 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224226)\u001b[0m INFO 04-21 22:43:40 [__init__.py:235] Platform plugin ascend is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=224225)\u001b[0m Worker 2/4 初始化成功！\n\u001b[36m(pid=224226)\u001b[0m WARNING 04-21 22:43:44 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=224226)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=224224)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\n[PASS] P2P Send/Recv | Dtype: torch.float16\nPASSED\u001b[36m(Worker pid=224227)\u001b[0m Worker 3/4 初始化成功！\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=224227)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n=============================== warnings summary ===============================\n../../../miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8\n  /root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============ 1 passed, 20 deselected, 1 warning in 61.93s (0:01:01) ============\n\n2026-04-21 22:43:17,092\tWARNING utils.py:458 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-04-21 22:43:19,704\tINFO worker.py:2013 -- Started a local Ray instance.\n"
+      },
+      {
+        "name": "all_gatherv_fp16",
+        "cards": 2,
+        "ok": true,
+        "duration_s": 67.995,
+        "command": "/root/miniconda3/envs/vllm/bin/python -m pytest -v -s test/test_ccl.py -k test_all_gatherv_comprehensive and dtype1",
+        "note": "passed",
+        "raw_log": "\nINFO 04-21 22:44:16 [__init__.py:39] Available plugins for group vllm.platform_plugins:\nINFO 04-21 22:44:16 [__init__.py:41] - ascend -> vllm_ascend:register\nINFO 04-21 22:44:16 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\nINFO 04-21 22:44:16 [__init__.py:235] Platform plugin ascend is activated\nWARNING 04-21 22:44:20 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n🔥 [InfiniCCL] 拦截器已挂载\ncollected 21 items / 20 deselected / 1 selected\n\ntest/test_ccl.py::test_all_gatherv_comprehensive[dtype1] \u001b[36m(pid=235455)\u001b[0m WARNING 04-21 22:44:47 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\n\u001b[36m(pid=235457)\u001b[0m INFO 04-21 22:44:48 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\n\u001b[36m(pid=235457)\u001b[0m WARNING 04-21 22:44:48 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\n\u001b[36m(pid=235455)\u001b[0m INFO 04-21 22:44:49 [__init__.py:39] Available plugins for group vllm.platform_plugins:\n\u001b[36m(pid=235455)\u001b[0m INFO 04-21 22:44:49 [__init__.py:41] - ascend -> vllm_ascend:register\n\u001b[36m(pid=235455)\u001b[0m INFO 04-21 22:44:49 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\n\u001b[36m(pid=235455)\u001b[0m INFO 04-21 22:44:49 [__init__.py:235] Platform plugin ascend is activated\n\u001b[36m(pid=235455)\u001b[0m WARNING 04-21 22:44:53 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\n\u001b[36m(pid=235456)\u001b[0m WARNING 04-21 22:44:47 [env_override.py:17] NCCL_CUMEM_ENABLE is set to 0, skipping override. This may increase memory overhead with cudagraph+allreduce: https://github.com/NVIDIA/nccl/issues/1234\u001b[32m [repeated 3x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m INFO 04-21 22:44:48 [importing.py:17] Triton not installed or not compatible; certain GPU-related functions will not be available.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m WARNING 04-21 22:44:48 [importing.py:29] Triton is not installed. Using dummy decorators. Install it via `pip install triton` to enable kernel compilation.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235456)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\n\u001b[36m(pid=235454)\u001b[0m INFO 04-21 22:44:49 [__init__.py:39] Available plugins for group vllm.platform_plugins:\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m INFO 04-21 22:44:49 [__init__.py:41] - ascend -> vllm_ascend:register\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m INFO 04-21 22:44:49 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m INFO 04-21 22:44:49 [__init__.py:235] Platform plugin ascend is activated\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=235456)\u001b[0m Worker 2/4 初始化成功！\n\u001b[36m(pid=235454)\u001b[0m WARNING 04-21 22:44:53 [_custom_ops.py:22] Failed to import from vllm._C with ImportError('/root/miniconda3/envs/vllm/lib/python3.11/site-packages/vllm/_C.abi3.so: undefined symbol: _ZN3c108ListType3getERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_4Type24SingletonOrSharedTypePtrIS9_EE')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(pid=235454)\u001b[0m 🔥 [InfiniCCL] 拦截器已挂载\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=235457)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\n[PASS] AllGatherV | Dtype: torch.float16\nPASSED\u001b[36m(Worker pid=235454)\u001b[0m Worker 1/4 初始化成功！\u001b[32m [repeated 3x across cluster]\u001b[0m\n\u001b[36m(Worker pid=235455)\u001b[0m ('Warning: torch.save with \"_use_new_zipfile_serialization = False\" is not recommended for npu tensor, which may bring unexpected errors and hopefully set \"_use_new_zipfile_serialization = True\"', 'if it is necessary to use this, please convert the npu tensor to cpu tensor for saving')\u001b[32m [repeated 3x across cluster]\u001b[0m\n\n\n=============================== warnings summary ===============================\n../../../miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8\n  /root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/dynamo/torchair/__init__.py:8: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n============ 1 passed, 20 deselected, 1 warning in 60.03s (0:01:00) ============\n\n2026-04-21 22:44:26,812\tWARNING utils.py:458 -- Detecting docker specified CPUs. In previous versions of Ray, CPU detection in containers was incorrect. Please ensure that Ray has enough CPUs allocated. As a temporary workaround to revert to the prior behavior, set `RAY_USE_MULTIPROCESSING_CPU_COUNT=1` as an env var before starting Ray. Set the env var: `RAY_DISABLE_DOCKER_CPU_WARNING=1` to mute this warning.\n2026-04-21 22:44:29,082\tINFO worker.py:2013 -- Started a local Ray instance.\n"
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "e2e": {
+    "kind": "e2e",
+    "timestamp": 1776782902,
+    "model": "/root/autodl-tmp/Meta-Llama-3.1-8B-Instruct",
+    "max_model_len": 1024,
+    "max_tokens": 128,
+    "cases": [
+      {
+        "tp_size": 1,
+        "ok": false,
+        "duration_s": 0.0,
+        "tokens_per_s": null,
+        "req_per_s": null,
+        "command": "",
+        "note": "skipped: known vllm_ascend tp=1 issue (tensor does not have a device)",
+        "raw_log": ""
+      },
+      {
+        "tp_size": 2,
+        "ok": true,
+        "duration_s": 91.136,
+        "tokens_per_s": 57.63,
+        "req_per_s": null,
+        "command": "/root/miniconda3/envs/vllm/bin/python example/test_vllm.py --model /root/autodl-tmp/Meta-Llama-3.1-8B-Instruct --tp-size 2 --max-model-len 1024 --max-tokens 128 --dist-backend mp",
+        "note": "passed",
+        "raw_log": "nsors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]\n\nLoading safetensors checkpoint shards:  25% Completed | 1/4 [00:00<00:02,  1.07it/s]\n\nLoading safetensors checkpoint shards:  50% Completed | 2/4 [00:05<00:06,  3.28s/it]\n\nLoading safetensors checkpoint shards:  75% Completed | 3/4 [00:12<00:04,  4.62s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:18<00:00,  5.39s/it]\n\nLoading safetensors checkpoint shards: 100% Completed | 4/4 [00:18<00:00,  4.66s/it]\n\nINFO 04-21 22:46:28 [default_loader.py:272] Loading weights took 18.80 seconds\nINFO 04-21 22:46:28 [model_runner.py:1000] Loading model weights took 7.5124 GB\n\u001b[1;36m(VllmWorkerProcess pid=240521)\u001b[0;0m INFO 04-21 22:46:29 [default_loader.py:272] Loading weights took 19.59 seconds\n\u001b[1;36m(VllmWorkerProcess pid=240521)\u001b[0;0m INFO 04-21 22:46:29 [model_runner.py:1000] Loading model weights took 7.5124 GB\n\n*********************************************************\n*                                                       *\n*   vLLM is now powered by INFINICCL Communication!     *\n*                                                       *\n*********************************************************\n\n\u001b[1;36m(VllmWorkerProcess pid=240521)\u001b[0;0m DEBUG: Rank 1 最终同步的 ID 头部: 3137322e31372e30DEBUG: Rank 0 最终同步的 ID 头部: 3137322e31372e30\n\n🚀 [InfiniCCL] 接管成功 (Rank 0)\n\u001b[1;36m(VllmWorkerProcess pid=240521)\u001b[0;0m 🚀 [InfiniCCL] 接管成功 (Rank 1)\n/root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/distributed/distributed_c10d.py:124: UserWarning: HCCL doesn't support gather at the moment. Implemented with allgather instead.\n  warnings.warn(\"HCCL doesn't support gather at the moment. Implemented with allgather instead.\")\nINFO 04-21 22:46:35 [executor_base.py:113] # npu blocks: 5698, # CPU blocks: 512\nINFO 04-21 22:46:35 [executor_base.py:118] Maximum concurrency for 1024 tokens per request: 712.25x\nINFO 04-21 22:46:38 [llm_engine.py:428] init engine (profile, create kv cache, warmup model) took 8.47 seconds\n\nAdding requests:   0%|          | 0/4 [00:00<?, ?it/s]\nAdding requests: 100%|██████████| 4/4 [00:00<00:00, 510.92it/s]\n\nProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts:  25%|██▌       | 1/4 [00:08<00:26,  8.88s/it, est. speed input: 0.68 toks/s, output: 14.41 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:08<00:00,  2.22s/it, est. speed input: 2.93 toks/s, output: 57.63 toks/s]\n\nGenerated Outputs:\n------------------------------------------------------------\nPrompt:    'Hello, my name is'\nOutput:    ' Zhanna, I am 28 years old. I am a professional photographer and artist. I was born and raised in the city of Kiev, Ukraine. I love traveling and exploring new places, meeting new people, learning about their culture and traditions. I am a romantic at heart, I love the beauty of nature, the simplicity of a sunny day, the warmth of a summer evening. I am a dreamer, always looking for the magic in everyday life. My passion is photography, I love capturing the beauty of the world around me, telling stories through my images.\\nI am a full-time photographer and artist, I specialize in portrait'\n------------------------------------------------------------\nPrompt:    'The president of the United States is'\nOutput:    ' the head of state and head of government of the United States, and is the commander-in-chief of the armed forces. The president is indirectly elected by the people through the Electoral College. The president serves a four-year term, which is renewable once. The president is assisted by the vice president, who assumes the presidency if the president is unable to perform their duties. The president is also assisted by a cabinet of advisors, which includes the secretary of state, the secretary of defense, and the attorney general.\\nThe president has a number of constitutional powers and responsibilities, including the power to:\\nAppoint federal judges, including Supreme Court justices\\nNeg'\n------------------------------------------------------------\nPrompt:    'The capital of France is'\nOutput:    \" Paris. It is famous for its art, fashion, cuisine, and romantic atmosphere. Paris is a popular tourist destination and a major center for business, finance, and culture.\\nParis is home to many famous landmarks, including the Eiffel Tower, the Louvre Museum, Notre Dame Cathedral, and the Arc de Triomphe. The city is also known for its beautiful gardens and parks, such as the Luxembourg Gardens and the Tuileries Garden.\\nParis is a city of fashion and art, and is home to many museums and galleries, including the Musée d'Orsay, the Musée Rodin, and the Musée\"\n------------------------------------------------------------\nPrompt:    'The future of AI is'\nOutput:    ' not just about technology, but also about people and their values. How will we shape the development of AI to align with our humanity, creativity and empathy?\\nThis event, part of the AI and Law Conference series, will explore the human-centric aspects of AI development, including questions about accountability, bias, transparency, and human values.\\nExpert speakers will share insights on these topics and spark conversations on how to build AI systems that align with human values and promote social good.\\nThe event is free and open to everyone, but registration is required.\\nThis event is organized by the Singaporean chapter of the AI and Law Society, a global network of lawyers'\n------------------------------------------------------------\nINFO 04-21 22:46:47 [multiproc_worker_utils.py:138] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=240521)\u001b[0;0m INFO 04-21 22:46:47 [multiproc_worker_utils.py:260] Worker exiting\n/root/miniconda3/envs/vllm/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+      },
+      {
+        "tp_size": 4,
+        "ok": true,
+        "duration_s": 85.086,
+        "tokens_per_s": 53.51,
+        "req_per_s": null,
+        "command": "/root/miniconda3/envs/vllm/bin/python example/test_vllm.py --model /root/autodl-tmp/Meta-Llama-3.1-8B-Instruct --tp-size 4 --max-model-len 1024 --max-tokens 128 --dist-backend mp",
+        "note": "passed",
+        "raw_log": "weights took 10.11 seconds\nINFO 04-21 22:47:51 [model_runner.py:1000] Loading model weights took 3.7712 GB\n\u001b[1;36m(VllmWorkerProcess pid=243332)\u001b[0;0m INFO 04-21 22:47:52 [default_loader.py:272] Loading weights took 11.14 seconds\n\u001b[1;36m(VllmWorkerProcess pid=243332)\u001b[0;0m INFO 04-21 22:47:52 [model_runner.py:1000] Loading model weights took 3.7712 GB\n\n*********************************************************\n*                                                       *\n*   vLLM is now powered by INFINICCL Communication!     *\n*                                                       *\n*********************************************************\n\nDEBUG: Rank 0 最终同步的 ID 头部: 3137322e31372e30\u001b[1;36m(VllmWorkerProcess pid=243336)\u001b[0;0m \nDEBUG: Rank 3 最终同步的 ID 头部: 3137322e31372e30\n\u001b[1;36m(VllmWorkerProcess pid=243334)\u001b[0;0m DEBUG: Rank 2 最终同步的 ID 头部: 3137322e31372e30\n\u001b[1;36m(VllmWorkerProcess pid=243332)\u001b[0;0m DEBUG: Rank 1 最终同步的 ID 头部: 3137322e31372e30\n🚀 [InfiniCCL] 接管成功 (Rank 0)\n\u001b[1;36m(VllmWorkerProcess pid=243334)\u001b[0;0m 🚀 [InfiniCCL] 接管成功 (Rank 2)\n\u001b[1;36m(VllmWorkerProcess pid=243336)\u001b[0;0m 🚀 [InfiniCCL] 接管成功 (Rank 3)\n\u001b[1;36m(VllmWorkerProcess pid=243332)\u001b[0;0m 🚀 [InfiniCCL] 接管成功 (Rank 1)\n/root/miniconda3/envs/vllm/lib/python3.11/site-packages/torch_npu/distributed/distributed_c10d.py:124: UserWarning: HCCL doesn't support gather at the moment. Implemented with allgather instead.\n  warnings.warn(\"HCCL doesn't support gather at the moment. Implemented with allgather instead.\")\nINFO 04-21 22:48:00 [executor_base.py:113] # npu blocks: 12384, # CPU blocks: 1024\nINFO 04-21 22:48:00 [executor_base.py:118] Maximum concurrency for 1024 tokens per request: 1548.00x\nINFO 04-21 22:48:03 [llm_engine.py:428] init engine (profile, create kv cache, warmup model) took 10.34 seconds\n\nAdding requests:   0%|          | 0/4 [00:00<?, ?it/s]\nAdding requests: 100%|██████████| 4/4 [00:00<00:00, 509.95it/s]\n\nProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]\nProcessed prompts:  25%|██▌       | 1/4 [00:09<00:28,  9.57s/it, est. speed input: 0.63 toks/s, output: 13.38 toks/s]\nProcessed prompts: 100%|██████████| 4/4 [00:09<00:00,  2.39s/it, est. speed input: 2.72 toks/s, output: 53.51 toks/s]\n\nGenerated Outputs:\n------------------------------------------------------------\nPrompt:    'Hello, my name is'\nOutput:    ' Zhanna, I am 28 years old. I am a professional photographer and artist. I was born and raised in the city of Kiev, Ukraine. I love traveling and exploring new places, meeting new people, learning about their culture and traditions. I am a romantic at heart, I love the beauty of nature, the simplicity of a sunny day, the warmth of a summer evening. I am a dreamer, always looking for the magic in everyday life. My passion is photography, I love capturing the beauty of the world around me, telling stories through my images.\\nI am a full-time photographer and artist, I specialize in portrait'\n------------------------------------------------------------\nPrompt:    'The president of the United States is'\nOutput:    ' the head of state and head of government of the United States, and is the commander-in-chief of the armed forces. The president is indirectly elected by the people through the Electoral College. The president serves a four-year term, which is renewable once. The president is assisted by the vice president, who assumes the presidency if the president is unable to perform their duties. The president is also assisted by a cabinet of advisors, which includes the secretary of state, the secretary of defense, and the attorney general.\\nThe president has a number of constitutional powers and responsibilities, including the power to:\\nAppoint federal judges, including Supreme Court justices\\nNeg'\n------------------------------------------------------------\nPrompt:    'The capital of France is'\nOutput:    \" Paris. It is famous for its art, fashion, cuisine, and romantic atmosphere. Paris is a popular tourist destination and a major center for business, finance, and culture.\\nParis is home to many famous landmarks, including the Eiffel Tower, the Louvre Museum, Notre Dame Cathedral, and the Arc de Triomphe. The city is also known for its beautiful gardens and parks, such as the Luxembourg Gardens and the Tuileries Garden.\\nParis is a city of fashion and art, and is home to many museums and galleries, including the Musée d'Orsay, the Musée Rodin, and the Musée\"\n------------------------------------------------------------\nPrompt:    'The future of AI is'\nOutput:    ' not just about technology, but also about people and their values. How will we shape the development of AI to align with our humanity, creativity and empathy?\\nThis event, part of the AI and Law Conference series, will explore the human-centric aspects of AI development, including questions about accountability, bias, transparency, and human values.\\nExpert speakers will share insights on these topics and spark conversations on how to build AI systems that align with human values and promote social good.\\nThe event is free and open to everyone, but registration is required.\\nThis event is organized by the Singaporean chapter of the AI and Law Society, a global network of lawyers'\n------------------------------------------------------------\nINFO 04-21 22:48:12 [multiproc_worker_utils.py:138] Terminating local vLLM worker processes\n\u001b[1;36m(VllmWorkerProcess pid=243334)\u001b[0;0m INFO 04-21 22:48:12 [multiproc_worker_utils.py:260] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=243336)\u001b[0;0m INFO 04-21 22:48:12 [multiproc_worker_utils.py:260] Worker exiting\n\u001b[1;36m(VllmWorkerProcess pid=243332)\u001b[0;0m INFO 04-21 22:48:12 [multiproc_worker_utils.py:260] Worker exiting\n/root/miniconda3/envs/vllm/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked shared_memory objects to clean up at shutdown\n  warnings.warn('resource_tracker: There appear to be %d '"
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 2,
+      "failed": 1,
+      "best_tokens_per_s": 57.63,
+      "best_tokens_tp_size": 2
+    }
+  },
+  "phase2": {
+    "kind": "phase2_pp_ep",
+    "timestamp": 1776782979,
+    "cards": 4,
+    "dtype": "float16",
+    "cases": [
+      {
+        "name": "pp_pipeline_sim_ring_p2p",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 27.836,
+        "note": "steps=50, microbatch=65536, dtype=float16",
+        "metrics": null,
+        "raw_log": ""
+      },
+      {
+        "name": "ep_routing_sim_allgatherv_plus_allreduce",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 0.108,
+        "note": "iters=30, sizes=[1024, 2048, 512, 4096], dtype=float16",
+        "metrics": null,
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    }
+  },
+  "phase3": {
+    "kind": "phase3_fsdp",
+    "timestamp": 1776783069,
+    "cards": 4,
+    "dtype": "float16",
+    "cases": [
+      {
+        "name": "fsdp_like_smoke_allgather_allreduce_slice",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 27.637,
+        "note": "hidden=131072, iters=20, dtype=float16, reduce_scatterv_fallback=all_reduce_slice",
+        "metrics": null,
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "phase4": {
+    "kind": "phase4_moe",
+    "timestamp": 1776783147,
+    "cards": 4,
+    "cases": [
+      {
+        "name": "moe_like_allgatherv_plus_allreduce_slice_stress",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 27.819,
+        "note": "iters=50, max_size=4096, reduce_scatterv_fallback=all_reduce_slice",
+        "metrics": {
+          "nan_total": 0.0
+        },
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "nan_total": 0.0
+    }
+  },
+  "multi_card": {
+    "kind": "multi_card",
+    "timestamp": 1776614069,
+    "cards_list": [
+      1,
+      2,
+      4
+    ],
+    "rows": [
+      {
+        "cards": 1,
+        "kernel_passed": 3,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": null,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 395.334,
+        "artifacts": {
+          "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_1c.json",
+          "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_1c.json",
+          "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_1c.json",
+          "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_1c.json",
+          "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_1c.json"
+        }
+      },
+      {
+        "cards": 2,
+        "kernel_passed": 3,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": 58.4,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 502.125,
+        "artifacts": {
+          "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_2c.json",
+          "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_2c.json",
+          "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_2c.json",
+          "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_2c.json",
+          "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_2c.json"
+        }
+      },
+      {
+        "cards": 4,
+        "kernel_passed": 3,
+        "kernel_total": 3,
+        "e2e_best_tokens_per_s": 57.28,
+        "phase2_passed": 2,
+        "phase2_total": 2,
+        "phase3_passed": 1,
+        "phase3_total": 1,
+        "phase4_passed": 1,
+        "phase4_total": 1,
+        "phase4_nan_total": 0.0,
+        "elapsed_s": 607.302,
+        "artifacts": {
+          "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_4c.json",
+          "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_4c.json",
+          "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_4c.json",
+          "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_4c.json",
+          "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_4c.json"
+        }
+      }
+    ],
+    "workload": {
+      "command_count": 16,
+      "suite_count": 3,
+      "total_elapsed_s": 1504.854,
+      "notes": "每张卡数配置执行 kernel + e2e + phase2/3/4 共5组测试"
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "kernel_pass_rate",
+      "name": "Kernel 用例通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "目标是基础通信用例全通过",
+      "source": "工程验收标准（基础通信用例应全部通过）"
+    },
+    {
+      "id": "e2e_best_tokens",
+      "name": "E2E 最佳 tokens/s（TP=4）",
+      "target": 50.0,
+      "actual": 53.51,
+      "unit": "tokens/s",
+      "fmt": "float2",
+      "operator": ">=",
+      "explanation": "优先统计 TP=4 实测吞吐；若缺失则回退到本轮最佳吞吐",
+      "source": "阶段性性能目标（按当前机器与模型配置设定的 TP=4 可用吞吐下限）"
+    },
+    {
+      "id": "phase2_pass_rate",
+      "name": "阶段2（PP/EP）通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "PP/EP 两类流程均应通过",
+      "source": "阶段验收标准（PP/EP 用例应全部通过）"
+    },
+    {
+      "id": "phase3_pass_rate",
+      "name": "阶段3（FSDP smoke）通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "FSDP 路径 smoke 用例应通过",
+      "source": "阶段验收标准（FSDP smoke 用例应通过）"
+    },
+    {
+      "id": "phase4_nan_total",
+      "name": "阶段4 NaN/Inf 异常计数",
+      "target": 0.0,
+      "actual": 0.0,
+      "unit": "count",
+      "fmt": "int",
+      "operator": "==",
+      "explanation": "压测稳定性目标：异常计数为 0",
+      "source": "稳定性标准（压测过程不应出现 NaN/Inf）"
+    },
+    {
+      "id": "phase4_duration",
+      "name": "阶段4 压测总耗时",
+      "target": 60.0,
+      "actual": 27.819,
+      "unit": "s",
+      "fmt": "float3",
+      "operator": "<=",
+      "explanation": "控制在答辩现场可复现实验时长内",
+      "source": "答辩演示约束（单次压测建议 1 分钟内）"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase1",
+      "title": "阶段1：TP 通信正确性 + vLLM TP e2e",
+      "status": "in_progress",
+      "goals": [
+        "验证 InfiniCCL 在昇腾 NPU 上的 all_reduce / p2p / all_gatherv 正确性与稳定性",
+        "验证 vLLM Tensor Parallel (TP=2/4/8) 在 InfiniCCL 通信接管下可端到端推理"
+      ],
+      "checks": [
+        "Kernel：pytest 用例全部 PASS（fp32 allreduce / fp16 p2p / fp16 all_gatherv）",
+        "E2E：tp=2/4 生成成功，记录 tokens/s（可选）"
+      ],
+      "artifacts": [
+        "dashboard/data/kernel_results.json",
+        "dashboard/data/e2e_results.json",
+        "dashboard/data/results.json"
+      ]
+    },
+    {
+      "id": "phase2",
+      "title": "阶段2：PP（Pipeline Parallel）与 EP（Expert Parallel）流程验证",
+      "status": "done",
+      "goals": [
+        "补齐并行维度：从 TP 扩展到 PP/EP 组合场景",
+        "验证通信拓扑切换与调度不会引入死锁/错数据"
+      ],
+      "checks": [
+        "PP：多 stage 前向/后向（或推理流水）不 hang，吞吐随 stage 增加可预测变化",
+        "EP：专家路由 + alltoall（或等价路由通信）正确性与稳定性"
+      ],
+      "metrics": [
+        "阶段间通信耗时、pipeline bubble 占比（可选）",
+        "EP 路由通信耗时、负载均衡度（可选）"
+      ],
+      "artifacts": [
+        "dashboard/data/phase2_pp_ep_results.json"
+      ]
+    },
+    {
+      "id": "phase3",
+      "title": "阶段3：FSDP 训练路径验证（参数分片）",
+      "status": "done",
+      "goals": [
+        "验证参数分片/聚合训练路径可跑通（至少 smoke test）",
+        "确认关键 collective（all_gather/reduce_scatter 等）在训练环节稳定"
+      ],
+      "checks": [
+        "最小训练 step 跑通（loss 正常变化、不崩溃）",
+        "显存占用随卡数缩放符合预期（可选）"
+      ],
+      "artifacts": [
+        "dashboard/data/phase3_fsdp_results.json"
+      ]
+    },
+    {
+      "id": "phase4",
+      "title": "阶段4：MoE 模型通信稳定性压测（长稳 + 高并发）",
+      "status": "done",
+      "goals": [
+        "在更复杂通信模式下进行长时间稳定性验证",
+        "覆盖高并发、多 batch、长上下文等压力场景"
+      ],
+      "checks": [
+        "长时间运行不 hang、无随机 NaN/错数据（按你的场景定义）",
+        "吞吐曲线稳定，异常可复现并可定位"
+      ],
+      "artifacts": [
+        "dashboard/data/phase4_moe_results.json"
+      ]
+    }
+  ],
+  "roadmap": [
+    "阶段1: TP通信正确性验证 (all_reduce/all_gatherv/p2p)",
+    "阶段2: PP 与 EP 流程验证",
+    "阶段3: FSDP 训练路径验证",
+    "阶段4: MOE 模型通信稳定性压测"
+  ]
+}

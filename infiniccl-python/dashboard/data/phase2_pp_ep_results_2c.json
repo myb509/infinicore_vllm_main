@@ -1,0 +1,31 @@
+{
+  "kind": "phase2_pp_ep",
+  "timestamp": 1776613321,
+  "cards": 2,
+  "dtype": "float16",
+  "cases": [
+    {
+      "name": "pp_pipeline_sim_ring_p2p",
+      "cards": 2,
+      "ok": true,
+      "duration_s": 26.486,
+      "note": "steps=50, microbatch=65536, dtype=float16",
+      "metrics": null,
+      "raw_log": ""
+    },
+    {
+      "name": "ep_routing_sim_allgatherv_plus_allreduce",
+      "cards": 2,
+      "ok": true,
+      "duration_s": 0.082,
+      "note": "iters=30, sizes=[1024, 2048], dtype=float16",
+      "metrics": null,
+      "raw_log": ""
+    }
+  ],
+  "summary": {
+    "total": 2,
+    "passed": 2,
+    "failed": 0
+  }
+}

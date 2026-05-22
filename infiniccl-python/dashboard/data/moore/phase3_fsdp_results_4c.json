@@ -1,0 +1,23 @@
+{
+  "kind": "phase3_fsdp",
+  "backend": "moore",
+  "timestamp": 1778929785,
+  "cards": 4,
+  "dtype": "float16",
+  "cases": [
+    {
+      "name": "fsdp_like_smoke_allgather_allreduce_slice",
+      "cards": 4,
+      "ok": true,
+      "duration_s": 15.503,
+      "note": "hidden=131072, iters=20, dtype=float16",
+      "metrics": null,
+      "raw_log": ""
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

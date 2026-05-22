@@ -1,0 +1,80 @@
+{
+  "kind": "multi_card",
+  "timestamp": 1776614069,
+  "cards_list": [
+    1,
+    2,
+    4
+  ],
+  "rows": [
+    {
+      "cards": 1,
+      "kernel_passed": 3,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": null,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 395.334,
+      "artifacts": {
+        "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_1c.json",
+        "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_1c.json",
+        "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_1c.json",
+        "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_1c.json",
+        "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_1c.json"
+      }
+    },
+    {
+      "cards": 2,
+      "kernel_passed": 3,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": 58.4,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 502.125,
+      "artifacts": {
+        "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_2c.json",
+        "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_2c.json",
+        "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_2c.json",
+        "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_2c.json",
+        "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_2c.json"
+      }
+    },
+    {
+      "cards": 4,
+      "kernel_passed": 3,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": 57.28,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 607.302,
+      "artifacts": {
+        "kernel": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/kernel_results_4c.json",
+        "e2e": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/e2e_results_4c.json",
+        "phase2": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase2_pp_ep_results_4c.json",
+        "phase3": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase3_fsdp_results_4c.json",
+        "phase4": "/root/autodl-tmp/infinicore_vllm-main/infiniccl-python/dashboard/data/phase4_moe_results_4c.json"
+      }
+    }
+  ],
+  "workload": {
+    "command_count": 16,
+    "suite_count": 3,
+    "total_elapsed_s": 1504.854,
+    "notes": "每张卡数配置执行 kernel + e2e + phase2/3/4 共5组测试"
+  }
+}

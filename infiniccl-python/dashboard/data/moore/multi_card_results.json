@@ -1,0 +1,84 @@
+{
+  "kind": "multi_card",
+  "backend": "moore",
+  "timestamp": 1778928488,
+  "cards_list": [
+    1,
+    2,
+    4
+  ],
+  "rows": [
+    {
+      "cards": 1,
+      "kernel_passed": 2,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": null,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 148.39,
+      "artifacts": {
+        "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_1c.json",
+        "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_1c.json",
+        "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_1c.json",
+        "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_1c.json",
+        "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_1c.json"
+      },
+      "e2e_tokens_note": "SKIP"
+    },
+    {
+      "cards": 2,
+      "kernel_passed": 3,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": 63.33,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 207.408,
+      "artifacts": {
+        "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_2c.json",
+        "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_2c.json",
+        "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_2c.json",
+        "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_2c.json",
+        "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_2c.json"
+      },
+      "e2e_tokens_note": null
+    },
+    {
+      "cards": 4,
+      "kernel_passed": 3,
+      "kernel_total": 3,
+      "e2e_best_tokens_per_s": 71.5,
+      "phase2_passed": 2,
+      "phase2_total": 2,
+      "phase3_passed": 1,
+      "phase3_total": 1,
+      "phase4_passed": 1,
+      "phase4_total": 1,
+      "phase4_nan_total": 0.0,
+      "elapsed_s": 264.023,
+      "artifacts": {
+        "kernel": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/kernel_results_4c.json",
+        "e2e": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/e2e_results_4c.json",
+        "phase2": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase2_pp_ep_results_4c.json",
+        "phase3": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase3_fsdp_results_4c.json",
+        "phase4": "/mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard/data/moore/phase4_moe_results_4c.json"
+      },
+      "e2e_tokens_note": null
+    }
+  ],
+  "workload": {
+    "command_count": 16,
+    "suite_count": 3,
+    "total_elapsed_s": 619.871,
+    "notes": "每张卡数配置执行 kernel + e2e + phase2/3/4 共5组测试"
+  }
+}

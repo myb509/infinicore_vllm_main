@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "project": "InfiniCCL + vLLM 昇腾通信验证",
+    "author": "本科毕设中期答辩",
+    "generated_at": 0,
+    "hardware_note": "当前机器: 4卡; 已预留 1/2/4/8 卡脚本参数"
+  },
+  "kernel": {
+    "kind": "kernel",
+    "timestamp": 0,
+    "cards": 4,
+    "cases": [
+      {
+        "name": "all_reduce_sum_fp32",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 61.53,
+        "command": "python -m pytest ...",
+        "note": "passed",
+        "raw_log": ""
+      },
+      {
+        "name": "p2p_fp16",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 15.2,
+        "command": "python -m pytest ...",
+        "note": "passed",
+        "raw_log": ""
+      },
+      {
+        "name": "all_gatherv_fp16",
+        "cards": 4,
+        "ok": true,
+        "duration_s": 62.29,
+        "command": "python -m pytest ...",
+        "note": "passed",
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "e2e": {
+    "kind": "e2e",
+    "timestamp": 0,
+    "model": "/root/autodl-tmp/Qwen2.5-0.5B",
+    "max_model_len": 1024,
+    "max_tokens": 128,
+    "cases": [
+      {
+        "tp_size": 1,
+        "ok": true,
+        "duration_s": 20.5,
+        "tokens_per_s": 84.3,
+        "req_per_s": 2.1,
+        "command": "python example/test_vllm.py",
+        "note": "passed",
+        "raw_log": ""
+      },
+      {
+        "tp_size": 2,
+        "ok": true,
+        "duration_s": 19.1,
+        "tokens_per_s": 126.6,
+        "req_per_s": 3.2,
+        "command": "python example/test_vllm.py",
+        "note": "passed",
+        "raw_log": ""
+      },
+      {
+        "tp_size": 4,
+        "ok": true,
+        "duration_s": 18.4,
+        "tokens_per_s": 188.9,
+        "req_per_s": 4.6,
+        "command": "python example/test_vllm.py",
+        "note": "passed",
+        "raw_log": ""
+      }
+    ],
+    "summary": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "best_tokens_per_s": 188.9
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "kernel_pass_rate",
+      "name": "Kernel 用例通过率",
+      "target": 1.0,
+      "actual": 1.0,
+      "unit": "%",
+      "fmt": "percent",
+      "operator": ">=",
+      "explanation": "目标是基础通信用例全通过"
+    },
+    {
+      "id": "e2e_best_tokens",
+      "name": "E2E 最佳 tokens/s（TP=4）",
+      "target": 150.0,
+      "actual": 188.9,
+      "unit": "tokens/s",
+      "fmt": "float2",
+      "operator": ">=",
+      "explanation": "目标值用于展示吞吐能力达到可用区间"
+    },
+    {
+      "id": "phase4_nan_total",
+      "name": "阶段4 NaN/Inf 异常计数",
+      "target": 0.0,
+      "actual": 0.0,
+      "unit": "count",
+      "fmt": "int",
+      "operator": "==",
+      "explanation": "压测稳定性目标：异常计数为 0"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase1",
+      "title": "阶段1：TP 通信正确性 + vLLM TP e2e",
+      "status": "done",
+      "goals": [
+        "验证 InfiniCCL 在昇腾 NPU 上的 all_reduce / p2p / all_gatherv 正确性与稳定性",
+        "验证 vLLM Tensor Parallel (TP=2/4/8) 在 InfiniCCL 通信接管下可端到端推理"
+      ],
+      "checks": [
+        "Kernel：pytest 用例全部 PASS（fp32 allreduce / fp16 p2p / fp16 all_gatherv）",
+        "E2E：tp=2/4 生成成功，记录 tokens/s（可选）"
+      ],
+      "artifacts": [
+        "dashboard/data/kernel_results.json",
+        "dashboard/data/e2e_results.json",
+        "dashboard/data/results.json"
+      ]
+    },
+    {
+      "id": "phase2",
+      "title": "阶段2：PP（Pipeline Parallel）与 EP（Expert Parallel）流程验证",
+      "status": "planned",
+      "goals": [
+        "补齐并行维度：从 TP 扩展到 PP/EP 组合场景",
+        "验证通信拓扑切换与调度不会引入死锁/错数据"
+      ],
+      "checks": [
+        "PP：多 stage 流水不 hang，吞吐随 stage 增加可预测变化",
+        "EP：专家路由通信正确性与稳定性"
+      ],
+      "metrics": [
+        "阶段间通信耗时、pipeline bubble 占比（可选）",
+        "EP 路由通信耗时、负载均衡度（可选）"
+      ]
+    },
+    {
+      "id": "phase3",
+      "title": "阶段3：FSDP 训练路径验证（参数分片）",
+      "status": "planned",
+      "goals": [
+        "验证参数分片/聚合训练路径可跑通（至少 smoke test）",
+        "确认关键 collective 在训练环节稳定"
+      ],
+      "checks": [
+        "最小训练 step 跑通（loss 正常变化、不崩溃）"
+      ]
+    },
+    {
+      "id": "phase4",
+      "title": "阶段4：MoE 模型通信稳定性压测（长稳 + 高并发）",
+      "status": "planned",
+      "goals": [
+        "在更复杂通信模式下进行长时间稳定性验证",
+        "覆盖高并发、多 batch、长上下文等压力场景"
+      ],
+      "checks": [
+        "长时间运行不 hang、无随机 NaN/错数据（按你的场景定义）"
+      ]
+    }
+  ],
+  "roadmap": [
+    "阶段1: TP通信正确性验证 (all_reduce/all_gatherv/p2p)",
+    "阶段2: PP 与 EP 流程验证",
+    "阶段3: FSDP 训练路径验证",
+    "阶段4: MOE 模型通信稳定性压测"
+  ]
+}

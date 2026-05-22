@@ -3,7 +3,7 @@
 
 #include "../infiniccl_impl.h"
 
-#if defined(ENABLE_CAMBRICON_API) && defined(ENABLE_CCL)
+#if defined(ENABLE_CAMBRICON_API) && defined(ENABLE_CCL) && !defined(_WIN32)
 INFINICCL_DEVICE_API_IMPL(cambricon)
 #else
 INFINICCL_DEVICE_API_NOOP(cambricon)

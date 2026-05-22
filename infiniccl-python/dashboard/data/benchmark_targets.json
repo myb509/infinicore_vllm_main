@@ -1,0 +1,44 @@
+{
+  "kernel_pass_rate": {
+    "target": 1.0,
+    "operator": ">=",
+    "unit": "%",
+    "fmt": "percent",
+    "source": "工程验收标准（基础通信用例应全部通过）"
+  },
+  "e2e_best_tokens": {
+    "target": 50.0,
+    "operator": ">=",
+    "unit": "tokens/s",
+    "fmt": "float2",
+    "source": "阶段性性能目标（按当前机器与模型配置设定的 TP=4 可用吞吐下限）"
+  },
+  "phase2_pass_rate": {
+    "target": 1.0,
+    "operator": ">=",
+    "unit": "%",
+    "fmt": "percent",
+    "source": "阶段验收标准（PP/EP 用例应全部通过）"
+  },
+  "phase3_pass_rate": {
+    "target": 1.0,
+    "operator": ">=",
+    "unit": "%",
+    "fmt": "percent",
+    "source": "阶段验收标准（FSDP smoke 用例应通过）"
+  },
+  "phase4_nan_total": {
+    "target": 0.0,
+    "operator": "==",
+    "unit": "count",
+    "fmt": "int",
+    "source": "稳定性标准（压测过程不应出现 NaN/Inf）"
+  },
+  "phase4_duration": {
+    "target": 60.0,
+    "operator": "<=",
+    "unit": "s",
+    "fmt": "float3",
+    "source": "答辩演示约束（单次压测建议 1 分钟内）"
+  }
+}

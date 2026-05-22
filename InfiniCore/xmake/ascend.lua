@@ -72,9 +72,11 @@ target("infiniccl-ascend")
     set_languages("cxx17")
     on_install(function (target) end)
     if has_config("ccl") then
+        add_defines("ENABLE_CCL")
         add_includedirs(ASCEND_HOME .. "/include/hccl")
         add_links("libhccl.so")
-        add_files("../src/infiniccl/ascend/*.cc")
+        -- add_files("../src/infiniccl/ascend/*.cc")
+        add_files("$(projectdir)/src/infiniccl/ascend/*.cc")
         add_cxflags("-lstdc++ -fPIC")
     end
 target_end()

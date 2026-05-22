@@ -1,0 +1,28 @@
+{
+  "kind": "e2e",
+  "backend": "moore",
+  "timestamp": 1778929263,
+  "model": "/root/.cache/modelscope/hub/models/Qwen/Qwen3-0.6B",
+  "max_model_len": 1024,
+  "max_tokens": 128,
+  "cases": [
+    {
+      "tp_size": 1,
+      "ok": false,
+      "duration_s": 0.0,
+      "tokens_per_s": null,
+      "req_per_s": null,
+      "command": "",
+      "note": "skipped: known vllm_musa tp=1 issue ('NoneType' object has no attribute 'dtype' during engine init)",
+      "raw_log": ""
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 1,
+    "best_tokens_per_s": null,
+    "best_tokens_tp_size": null
+  }
+}

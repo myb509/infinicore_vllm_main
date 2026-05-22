@@ -20,7 +20,8 @@ struct InfinicclCommWindow;
 typedef struct InfinicclCommWindow *infinicclCommWindow_t;
 
 struct InfinicclUniqueId {
-    char data[128];
+    // char data[128];
+    char data[4108];
 };
 
 __C __export infiniStatus_t infinicclGetUniqueId(

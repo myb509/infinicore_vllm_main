@@ -1,0 +1,16 @@
+# 统一看板 + 双平台全量测试
+
+cd /mnt/geogpt-doc-new/default/infinicore_vllm-main/infiniccl-python/dashboard
+python3 serve.py --port 8099
+# 浏览器: http://127.0.0.1:8099/index.html
+# 顶部「芯片平台」下拉：昇腾 NPU / 摩尔线程 MUSA，切换后整页数据联动刷新
+
+# 摩尔全量（与昇腾相同：1/2/4/8 卡 × kernel/e2e/phase2/3/4）
+cd ../benchmark
+python3 run_full_suite.py --backend moore --cards-list 1,2,4,8
+
+# 昇腾全量
+python3 run_full_suite.py --backend ascend --cards-list 1,2,4,8
+
+# 后台已启动摩尔 1/2/4 卡全量（日志）
+tail -f /tmp/moore_full_suite.log

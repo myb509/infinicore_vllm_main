@@ -1,0 +1,25 @@
+{
+  "kind": "phase4_moe",
+  "backend": "moore",
+  "timestamp": 1778927212,
+  "cards": 4,
+  "cases": [
+    {
+      "name": "moe_like_allgatherv_plus_allreduce_slice_stress",
+      "cards": 4,
+      "ok": true,
+      "duration_s": 15.448,
+      "note": "iters=50, max_size=4096",
+      "metrics": {
+        "nan_total": 0.0
+      },
+      "raw_log": ""
+    }
+  ],
+  "summary": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0,
+    "nan_total": 0.0
+  }
+}
